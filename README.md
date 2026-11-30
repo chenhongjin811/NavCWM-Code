@@ -80,7 +80,7 @@ For interactive video rollouts, baseline comparisons, cross-renderer transfer, a
 
 ```bibtex
 @misc{chen2026navcwm,
-  author = {Hongjin Chen and Liangwei Qin and Weicheng Feng and Shaojie Ren and
+  author = {Hongjin Chen and Liangwei Qin and Shaojie Ren and Weicheng Feng and
             Jingwen Sun and Zezhi Liu and Liang Xu and Tonghua Su and
             Chen Gao and Zhibo Chen},
   title  = {{Navigation Code World Model}: Decoupling Semantic Path Planning from Visual Rendering},
