@@ -45,9 +45,11 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Wan2.2-5B (FT, Reference) | &times; | 0.478 | 0.400 | 0.915 | 9.0 | 0.393 | 0.834 |
 | MiniMax-H3 (Base) | &check; | 0.277 | 0.959 | 1.650 | 35.2 | 0.204 | 0.576 |
-| **NavCWM w/ MiniMax-H3 (Ours)** | &check; | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | **0.903** |
+| **NavCWM w/ MiniMax-H3 (Ours)** | &check; | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | 0.903 |
 | **NavCWM w/ SolarRenderer (Ours)** | &check; | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
 | **NavCWM w/ EdenLive (Ours)** | &check; | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
+
+*Bold marks the best training-free score across all evaluated baselines in Table I (see the [Project Page](https://chenhongjin811.github.io/NavCWM-page/) for the full 10-method comparison; Wan2.2-5B (FT) is a fine-tuned reference).*
 
 <p align="center">
   <img src="assets/fig6_ablation.png" alt="Proxy Schedule and Content Ablations" width="100%">
