@@ -55,7 +55,7 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
   <img src="assets/fig6_ablation.png" alt="Proxy Schedule and Content Ablations" width="100%">
 </p>
 
-### Real-World VLN Data Generation (Unseen Indoor & Outdoor Scenes)
+### Real-World VLN Data Generation (Indoor & Outdoor Scenes)
 
 <p align="center">
   <img src="assets/vln_overview_maps.png" alt="Indoor and Outdoor VLN Trajectory Overviews" width="100%">
