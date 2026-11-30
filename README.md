@@ -92,12 +92,11 @@ For interactive video rollouts, baseline comparisons, cross-renderer transfer, a
 
 ---
 
-## Repository Status
+## Release Plan
 
-- [x] Interactive Project Page & Visual Assets
-- [ ] Executable Three.js Scene Lifting & Render-and-Compare Pipeline
-- [ ] White-Box Proxy Rendering & Frozen Video Renderer Guidance
-- [ ] Real-World VLN Trajectory Synthesis & Evaluation Suite
+- [x] Project Page & Interactive Demos
+- [ ] Paper & Technical Report
+- [ ] Core Codebase & Evaluation Scripts
 
 ---
 
