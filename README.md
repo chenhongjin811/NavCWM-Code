@@ -5,33 +5,6 @@
 ### Decoupling Semantic Path Planning from Visual Rendering
 
 <p>
-  <strong>Hongjin Chen</strong><sup>1,2,*</sup>,
-  <strong>Liangwei Qin</strong><sup>1,*</sup>,
-  <strong>Weicheng Feng</strong><sup>3,*</sup>,
-  <strong>Shaojie Ren</strong><sup>2,4</sup>,
-  <strong>Jingwen Sun</strong><sup>2,5</sup>,
-  <strong>Zezhi Liu</strong><sup>2,6</sup>,
-  <strong>Liang Xu</strong><sup>2</sup>,
-  <strong>Tonghua Su</strong><sup>1</sup>,
-  <strong>Chen Gao</strong><sup>2,7,&dagger;</sup>,
-  <strong>Zhibo Chen</strong><sup>2,5,&dagger;</sup>
-</p>
-
-<p>
-  <sup>1</sup>Harbin Institute of Technology &nbsp;&middot;&nbsp;
-  <sup>2</sup>Zhongguancun Academy &nbsp;&middot;&nbsp;
-  <sup>3</sup>Shandong University &nbsp;&middot;&nbsp;
-  <sup>4</sup>University of the Chinese Academy of Sciences<br>
-  <sup>5</sup>University of Science and Technology of China &nbsp;&middot;&nbsp;
-  <sup>6</sup>Nankai University &nbsp;&middot;&nbsp;
-  <sup>7</sup>Tsinghua University
-</p>
-
-<p>
-  <sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding authors
-</p>
-
-<p>
   <a href="https://chenhongjin811.github.io/NavCWM-page/"><img src="https://img.shields.io/badge/Project_Page-NavCWM-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License: MIT"></a>
 </p>
