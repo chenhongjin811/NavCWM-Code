@@ -66,14 +66,15 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
 
 ## Highlighted Results
 
-### Target-Bench (All 125 Segments, Training-Free)
+### Target-Bench (All 125 Segments)
 
 | Method | Training-Free | WO &uarr; | ADE (m) &darr; | FDE (m) &darr; | MR (%) &darr; | SE &uarr; | AC &uarr; |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Wan2.2-5B (FT, Reference) | &times; | 0.478 | 0.400 | 0.915 | 9.0 | 0.393 | 0.834 |
 | MiniMax-H3 (Base) | &check; | 0.277 | 0.959 | 1.650 | 35.2 | 0.204 | 0.576 |
-| **NavCWM w/ MiniMax-H3 (Ours)** | &check; | **0.472** | 0.599 | 1.006 | 13.6 | 0.398 | 0.864 |
-| **NavCWM w/ SolarRenderer (Ours)** | &check; | 0.470 | **0.567** | 0.961 | 14.6 | **0.403** | 0.785 |
-| **NavCWM w/ EdenLive (Ours)** | &check; | 0.456 | 0.583 | **0.927** | **13.3** | 0.377 | **0.868** |
+| **NavCWM w/ MiniMax-H3 (Ours)** | &check; | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | **0.903** |
+| **NavCWM w/ SolarRenderer (Ours)** | &check; | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
+| **NavCWM w/ EdenLive (Ours)** | &check; | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
 
 <p align="center">
   <img src="assets/fig6_ablation.png" alt="Proxy Schedule and Content Ablations" width="100%">
@@ -85,8 +86,8 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
   <img src="assets/vln_overview_maps.png" alt="Indoor and Outdoor VLN Trajectory Overviews" width="100%">
 </p>
 
-- **Indoor Lab (16 m &times; 16 m, 100 tasks)**: Batch A* planning in **3.46 s**, **0.40 m** median goal error, **0** code-space collisions.
-- **Outdoor Park (77 m &times; 33 m, 100 tasks, up to 68.7 m)**: Batch A* planning in **6.16 s**, **0.18 m** median goal error, **0** code-space collisions.
+- **Indoor Lab (16 m &times; 16 m, 100 tasks)**: Batch A* planning in **3.46 s**, **82% SR** (**79.1% SPL**), **0.40 m** median NE, **0** code-space collisions.
+- **Outdoor Park (77 m &times; 33 m, 100 tasks, up to 68.7 m)**: Batch A* planning in **6.16 s**, **94% SR** (**88.8% SPL**), **0.18 m** median NE, **0** code-space collisions.
 
 For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM-page/)**.
 
