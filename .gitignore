@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Three.js
+node_modules/
+dist/
+
+# Data, models & outputs
+data/
+datasets/
+checkpoints/
+ckpts/
+weights/
+outputs/
+logs/
+wandb/
+*.mp4
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
