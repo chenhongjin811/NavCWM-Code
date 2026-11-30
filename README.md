@@ -5,7 +5,7 @@
 ### Decoupling Semantic Path Planning from Visual Rendering
 
 <p>
-  <a href="https://chenhongjin811.github.io/NavCWM-page/"><img src="https://img.shields.io/badge/Project_Page-NavCWM-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://chenhongjin811.github.io/NavCWM/"><img src="https://img.shields.io/badge/Project_Page-NavCWM-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License: MIT"></a>
 </p>
 
@@ -49,7 +49,7 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
 | **NavCWM w/ SolarRenderer (Ours)** | &check; | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
 | **NavCWM w/ EdenLive (Ours)** | &check; | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
 
-*Bold marks the best training-free score across all evaluated baselines in Table I (see the [Project Page](https://chenhongjin811.github.io/NavCWM-page/) for the full 10-method comparison; Wan2.2-5B (FT) is a fine-tuned reference).*
+*Bold marks the best training-free score across all evaluated baselines in Table I (see the [Project Page](https://chenhongjin811.github.io/NavCWM/) for the full 10-method comparison; Wan2.2-5B (FT) is a fine-tuned reference).*
 
 <p align="center">
   <img src="assets/fig6_ablation.png" alt="Proxy Schedule and Content Ablations" width="100%">
@@ -64,7 +64,7 @@ Embodied navigation world models typically couple 3D spatial planning with pixel
 - **Indoor Lab (16 m &times; 16 m, 100 tasks)**: Batch A* planning in **3.46 s**, **82% SR** (**79.1% SPL**), **0.40 m** median NE, **0** code-space collisions.
 - **Outdoor Park (77 m &times; 33 m, 100 tasks, up to 68.7 m)**: Batch A* planning in **6.16 s**, **94% SR** (**88.8% SPL**), **0.18 m** median NE, **0** code-space collisions.
 
-For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM-page/)**.
+For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM/)**.
 
 ---
 
@@ -85,7 +85,7 @@ For interactive video rollouts, baseline comparisons, cross-renderer transfer, a
             Chen Gao and Zhibo Chen},
   title  = {{Navigation Code World Model}: Decoupling Semantic Path Planning from Visual Rendering},
   year   = {2026},
-  url    = {https://chenhongjin811.github.io/NavCWM-page/}
+  url    = {https://chenhongjin811.github.io/NavCWM/}
 }
 ```
 
