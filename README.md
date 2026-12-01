@@ -78,8 +78,8 @@ Spatial memory evaluation in real 3DGS scans (*n* = 100 tasks per scene; unified
 
 *NE: mean navigation error; SR@1m: strict 1 m arrival; PC CF: raw point-cloud zero-penetration collision-free rate (0.20 m torso clearance: 72% vs. 90% indoor, 66% vs. 85% outdoor); FullSR: joint 1 m arrival & PC CF; Toks: mean prompt tokens per query.*
 
-- **Indoor Lab (16 &times; 16 m, 100 tasks)**: Median NE **0.42 vs. 1.15 m**, 3 m SR **97% vs. 79%**, sensor-measured target surface (&le;1.5 m) **90.6% vs. 59.4%**, shared neutral-planner safe arrival **75% vs. 47%**, batch A* planning in **2.81 s**.
-- **Outdoor Park (77 &times; 33 m, 100 tasks, up to 68.7 m)**: Median NE **0.77 vs. 2.60 m**, 3 m SR **89% vs. 62%**, sensor-measured target surface (&le;1.5 m) **89.9% vs. 56.6%**, long-route 1 m SR **44% vs. 0%**, shared neutral-planner safe arrival **53% vs. 11%**, batch A* planning in **4.88 s**.
+- **Indoor Lab (16 &times; 16 m, 100 tasks)**: Median NE **0.42 vs. 1.15 m**, 3 m SR **97% vs. 79%**, sensor-measured target surface (&le;1.5 m) **90.6% vs. 59.4%**, shared point-cloud planner safe arrival **75% vs. 47%**, batch A* planning in **2.81 s**.
+- **Outdoor Park (77 &times; 33 m, 100 tasks, up to 68.7 m)**: Median NE **0.77 vs. 2.60 m**, 3 m SR **89% vs. 62%**, sensor-measured target surface (&le;1.5 m) **89.9% vs. 56.6%**, long-route 1 m SR **44% vs. 0%**, shared point-cloud planner safe arrival **53% vs. 11%**, batch A* planning in **4.88 s**.
 
 For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM/)**.
 
