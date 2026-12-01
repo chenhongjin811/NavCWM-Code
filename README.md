@@ -67,19 +67,19 @@ Navigation world models typically couple 3D spatial planning with pixel or laten
   <img src="assets/vln_overview_maps.png" alt="Indoor and Outdoor VLN Trajectory Overviews" width="100%">
 </p>
 
-Spatial memory evaluation in real 3DGS scans (*n* = 100 tasks per scene; identical 3DGS inputs and Kimi K3 backbone):
+Spatial memory evaluation in real 3DGS scans (*n* = 100 tasks per scene; unified raw point-cloud GT & obstacle fields; identical 3DGS inputs and Kimi K3 backbone):
 
 | Scene | Method | NE (m) &darr; | SR@1m (%) &uarr; | SPL (%) &uarr; | PC CF (%) &uarr; | FullSR (%) &uarr; | Toks &darr; |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Indoor Lab (16 &times; 16 m) | ReMEmbR (3DGS Tour) | 2.65 | 44 | 40.8 | **100** | 44 | 65k |
-| Indoor Lab (16 &times; 16 m) | **NavCWM (Ours)** | **0.81** | **76** | **72.2** | 83 | **64** | **26k** |
-| Outdoor Park (77 &times; 33 m) | ReMEmbR (3DGS Tour) | 5.06 | 9 | 8.7 | **91** | 9 | 46k |
-| Outdoor Park (77 &times; 33 m) | **NavCWM (Ours)** | **2.19** | **54** | **49.8** | 78 | **47** | **14k** |
+| Indoor Lab (16 &times; 16 m) | ReMEmbR (3DGS Tour) | 2.65 | 47 | 42.8 | **100** | 47 | 65k |
+| Indoor Lab (16 &times; 16 m) | **NavCWM (Ours)** | **0.81** | **75** | **71.6** | 85 | **64** | **26k** |
+| Outdoor Park (77 &times; 33 m) | ReMEmbR (3DGS Tour) | 5.00 | 11 | 10.6 | **94** | 11 | 46k |
+| Outdoor Park (77 &times; 33 m) | **NavCWM (Ours)** | **2.13** | **53** | **48.5** | 75 | **46** | **14k** |
 
-*NE: mean navigation error; SR@1m: strict 1 m arrival; PC CF: held-out point-cloud collision-free rate; FullSR: joint 1 m arrival & PC CF; Toks: mean prompt tokens per query.*
+*NE: mean navigation error; SR@1m: strict 1 m arrival; PC CF: raw point-cloud zero-penetration collision-free rate (0.20 m torso clearance: 72% vs. 90% indoor, 66% vs. 85% outdoor); FullSR: joint 1 m arrival & PC CF; Toks: mean prompt tokens per query.*
 
-- **Indoor Lab (16 &times; 16 m, 100 tasks)**: Median NE **0.43 vs. 1.32 m**, 3 m SR **97% vs. 79%**, held-out mesh collision-free **100% vs. 59%**, batch A* planning in **2.81 s**.
-- **Outdoor Park (77 &times; 33 m, 100 tasks, up to 68.7 m)**: Median NE **0.91 vs. 2.75 m**, 3 m SR **86% vs. 55%**, landmark-surface arrival (&le;1.5 m) **91% vs. 61%**, long-route 1 m SR **44% vs. 0%**, batch A* planning in **4.88 s**.
+- **Indoor Lab (16 &times; 16 m, 100 tasks)**: Median NE **0.42 vs. 1.15 m**, 3 m SR **97% vs. 79%**, sensor-measured target surface (&le;1.5 m) **90.6% vs. 59.4%**, shared neutral-planner safe arrival **75% vs. 47%**, batch A* planning in **2.81 s**.
+- **Outdoor Park (77 &times; 33 m, 100 tasks, up to 68.7 m)**: Median NE **0.77 vs. 2.60 m**, 3 m SR **89% vs. 62%**, sensor-measured target surface (&le;1.5 m) **89.9% vs. 56.6%**, long-route 1 m SR **44% vs. 0%**, shared neutral-planner safe arrival **53% vs. 11%**, batch A* planning in **4.88 s**.
 
 For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM/)**.
 
