@@ -20,7 +20,7 @@
   <img src="assets/fig1_teaser.png" alt="NavCWM Teaser Overview" width="100%">
 </p>
 
-Navigation world models typically couple 3D spatial planning with pixel or latent video generation, causing trajectory drift and brittle out-of-domain transfer. **NavCWM** decouples these roles by lifting partial egocentric observations into an executable **Three.js** scene program refined via render-and-compare, where collision-free paths are planned deterministically in metric code space. The same structural front end drives interchangeable visual rendering backends without fine-tuning—from frozen video generators steered by untextured white-box proxies to executable 3D spatial memory with 3DGS rendering for real-world Vision-Language Navigation (VLN) planning and data generation. To our knowledge, NavCWM is the first code world model for navigation.
+Navigation video world models built on pixel or latent representations often suffer mode collapse and weak cross-domain generalization. Rethinking world modeling from robot simulation, **NavCWM** decouples programmatic scene modeling and semantic path planning from visual rendering via executable **Three.js** scene code. From partial egocentric observations, our agent harness synthesizes and verifies code with separate visual and collision layers through closed-loop verification before deterministic planning. The same verified program drives interchangeable rendering back ends without retraining—steering frozen video generators via untextured 3D proxies, or acting as an executable 3DGS spatial memory for real-world navigation. To our knowledge, NavCWM is the first navigation code world model.
 
 ---
 
@@ -30,11 +30,11 @@ Navigation world models typically couple 3D spatial planning with pixel or laten
   <img src="assets/fig2_method.png" alt="NavCWM Decoupled Architecture" width="100%">
 </p>
 
-- **Metric Scene Lifting**: Synthesizes and refines executable Three.js scene programs with explicit visual and collision layers.
-- **Deterministic Code-Space Planning**: Plans collision-free A* trajectories directly in metric 3D code space.
-- **Interchangeable Rendering Backends**:
-  - *Generative*: Untextured white-box proxy guidance lifts frozen video world models zero-shot (`MiniMax-H3`, `SolarRenderer`, `EdenLive`).
-  - *Reconstructive*: Lifts real-world 3DGS scans once into executable 3D spatial memory for long-horizon VLN planning and instruction-driven data generation.
+- **Code-Space Agent Harness**: Synthesizes and verifies executable Three.js scene programs with explicit visual and collision layers via closed-loop checks.
+- **Deterministic Code-Space Planning**: Plans collision-free A* trajectories directly over metric 3D clearance layers.
+- **Interchangeable Rendering Back Ends**:
+  - *Video Generation*: Untextured 3D proxies steer frozen video generators zero-shot (`MiniMax-H3`, `SolarRenderer`, `EdenLive`).
+  - *3D Gaussian Splatting (3DGS)*: Lifts real-world scans once into executable spatial memory with on-demand visual checks for long-horizon VLN and data generation.
 
 ---
 
@@ -55,7 +55,11 @@ Navigation world models typically couple 3D spatial planning with pixel or laten
 | **NavCWM w/ SolarRenderer (Ours)** | &check; | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
 | **NavCWM w/ EdenLive (Ours)** | &check; | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
 
-*<sup>&dagger;</sup>Reported in Target-Bench. Bold marks the best training-free score; Wan2.2-5B (FT) is a fine-tuned reference. All three frozen renderers steered by NavCWM surpass both zero-shot baselines and the fine-tuned reference in overall score (WO).*
+*<sup>&dagger;</sup>Reported in Target-Bench. Bold marks the best zero-shot score; Wan2.2-5B (FT) is a fine-tuned reference. All three frozen renderers transfer zero-shot within a 0.009 WO spread (`0.494–0.503`) and surpass the fine-tuned reference in WO.*
+
+<p align="center">
+  <img src="assets/fig_baseline_diagnostics.png" alt="Path-length collapse vs. overshoot on Target-Bench" width="58%">
+</p>
 
 <p align="center">
   <img src="assets/fig6_ablation.png" alt="Proxy Schedule and Content Ablations" width="100%">
@@ -67,19 +71,19 @@ Navigation world models typically couple 3D spatial planning with pixel or laten
   <img src="assets/vln_overview_maps.png" alt="Indoor and Outdoor VLN Trajectory Overviews" width="100%">
 </p>
 
-Spatial memory evaluation in real 3DGS scans (*n* = 100 tasks per scene; unified raw point-cloud GT & obstacle fields; identical 3DGS inputs and Kimi K3 backbone):
+Evaluated on real 3DGS scans (*n* = 100 open-vocabulary queries per scene; identical scans, Gemini 4 backbone, and point-cloud A* search under 5 s per scene):
 
-| Scene | Method | NE (m) &darr; | SR@1m (%) &uarr; | SPL (%) &uarr; | PC CF (%) &uarr; | FullSR (%) &uarr; | Toks &darr; |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Indoor Lab (16 &times; 16 m) | ReMEmbR (3DGS Tour) | 2.65 | 47 | 42.8 | **100** | 47 | 65k |
-| Indoor Lab (16 &times; 16 m) | **NavCWM (Ours)** | **0.81** | **75** | **71.6** | 85 | **64** | **26k** |
-| Outdoor Park (77 &times; 33 m) | ReMEmbR (3DGS Tour) | 5.00 | 11 | 10.6 | **94** | 11 | 46k |
-| Outdoor Park (77 &times; 33 m) | **NavCWM (Ours)** | **2.13** | **53** | **48.5** | 75 | **46** | **14k** |
+| Scene | Method | SR@1m (%) &uarr; | SPL (%) &uarr; | Tokens &darr; |
+|---|---|:---:|:---:|:---:|
+| Indoor Lab (16 &times; 16 m) | ReMEmbR (3DGS Tour) | 77 | 72.5 | 120k |
+| Indoor Lab (16 &times; 16 m) | **NavCWM (Ours)** | **81** | **78.1** | **69k** |
+| Outdoor Park (77 &times; 33 m) | ReMEmbR (3DGS Tour) | 51 | 48.4 | 156k |
+| Outdoor Park (77 &times; 33 m) | **NavCWM (Ours)** | **73** | **68.5** | **48k** |
 
-*NE: mean navigation error; SR@1m: strict 1 m arrival; PC CF: raw point-cloud zero-penetration collision-free rate (0.20 m torso clearance: 72% vs. 90% indoor, 66% vs. 85% outdoor); FullSR: joint 1 m arrival & PC CF; Toks: mean prompt tokens per query.*
+*SR@1m / SPL: 1 m goal arrival (%); Tokens: mean total LLM tokens per query (excl. one-time lifting).*
 
-- **Indoor Lab (16 &times; 16 m, 100 tasks)**: Median NE **0.42 vs. 1.15 m**, 3 m SR **97% vs. 79%**, sensor-measured target surface (&le;1.5 m) **90.6% vs. 59.4%**, shared point-cloud planner safe arrival **75% vs. 47%**, batch A* planning in **2.81 s**.
-- **Outdoor Park (77 &times; 33 m, 100 tasks, up to 68.7 m)**: Median NE **0.77 vs. 2.60 m**, 3 m SR **89% vs. 62%**, sensor-measured target surface (&le;1.5 m) **89.9% vs. 56.6%**, long-route 1 m SR **44% vs. 0%**, shared point-cloud planner safe arrival **53% vs. 11%**, batch A* planning in **4.88 s**.
+- **Stronger outdoor scaling**: Outdoor 1 m SR jumps **51% &rarr; 73%** (**44% &rarr; 72%** on long routes up to 68.7 m), halving mean endpoint error (**2.14 &rarr; 1.06 m**) while cutting median stop-yaw error below 4&deg; in both scans.
+- **Single-turn grounding & efficiency**: **76%** of queries resolve in a single code turn (**1.5 turns / 0.7 on-demand 3DGS views** vs. ReMEmbR **5.8 turns / 5.4 keyframes**), cutting per-scene total tokens **1.7&ndash;3.3&times;** and pooled median latency **2.7&times;** (**35.4 &rarr; 13.3 s**, excl. lifting).
 
 For interactive video rollouts, baseline comparisons, cross-renderer transfer, and VLN demos, visit the **[Project Page](https://chenhongjin811.github.io/NavCWM/)**.
 
@@ -97,7 +101,7 @@ For interactive video rollouts, baseline comparisons, cross-renderer transfer, a
 
 ```bibtex
 @article{chen2026navcwm,
-  author  = {Hongjin Chen and Liangwei Qin and Shaojie Ren and Weicheng Feng and
+  author  = {Hongjin Chen and Liangwei Qin and Weicheng Feng and Shaojie Ren and
              Jingwen Sun and Zezhi Liu and Liang Xu and Tonghua Su and
              Chen Gao and Yong Li and Zhibo Chen},
   title   = {{Navigation Code World Model}: Decoupling Semantic Path Planning from Visual Rendering},
