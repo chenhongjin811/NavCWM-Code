@@ -17,7 +17,7 @@
   <img src="assets/fig1_teaser.png" alt="NavCWM Overview" width="100%">
 </p>
 
-**NavCWM** decouples programmatic 3D scene modeling and semantic path planning from visual rendering via executable **Three.js** scene code. The same verified program drives frozen zero-shot video generators (`MiniMax-H3`, `SolarRenderer`, `EdenLive`) via untextured 3D proxies, or serves as an executable 3DGS spatial memory for real-world goal navigation.
+**NavCWM** decouples programmatic 3D scene modeling and semantic path planning from visual rendering via executable **Three.js** scene code. The same verified program drives interchangeable frozen zero-shot video generators via untextured 3D proxies, or serves as an executable 3DGS spatial memory for real-world goal navigation.
 
 ---
 
