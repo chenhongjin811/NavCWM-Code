@@ -64,12 +64,11 @@ python scripts/run_proxy_to_rgb.py \
 | Wan2.2-5B (FT, Ref.)<sup>†</sup> | × | 0.478 | 0.400 | 0.915 | 9.0 | 0.393 | 0.834 |
 | Wan2.2-Flash<sup>†</sup> | ✓ | 0.385 | 0.718 | 1.297 | 22.3 | 0.309 | 0.767 |
 | MiniMax-H3 (Base, No Proxy) | ✓ | 0.277 | 0.959 | 1.650 | 35.2 | 0.204 | 0.576 |
-| **NavCWM w/ MiniMax-H3 (`seed=42`)** | ✓ | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | **0.903** |
-| **NavCWM w/ MiniMax-H3 (3-Seed)** | ✓ | **0.5008 ± 0.0029** | 0.5303 ± 0.0016 | 0.8321 ± 0.0115 | 11.35 ± 0.34 | 0.4267 ± 0.0040 | 0.9023 ± 0.0007 |
-| **NavCWM w/ SolarRenderer (`seed=42`)** | ✓ | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
-| **NavCWM w/ EdenLive (`seed=42`)** | ✓ | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
+| **NavCWM w/ MiniMax-H3 (Ours)** | ✓ | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | **0.903** |
+| **NavCWM w/ SolarRenderer (Ours)** | ✓ | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
+| **NavCWM w/ EdenLive (Ours)** | ✓ | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
 
-*<sup>†</sup>Reported in Target-Bench. NavCWM uses the causal first-to-current prefix (*I*<sub>1:t</sub>; no future frames, GT trajectories, or GT scale) with frozen renderers. 3-seed spans `seeds 42 / 123 / 456` (`ddof=1`).*
+*<sup>†</sup>Reported in Target-Bench. NavCWM uses the causal first-to-current prefix (*I*<sub>1:t</sub>; no future frames, GT trajectories, or GT scale) with frozen renderers. Additional 3-seed verification (`seeds 42 / 123 / 456`, 0.5008 ± 0.0029 WO) is hosted on [HF](https://huggingface.co/datasets/chenhongjin811/NavCWM).*
 
 ### 3DGS-to-Code Spatial Memory (*n* = 100 queries/scene)
 
