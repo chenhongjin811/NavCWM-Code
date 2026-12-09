@@ -78,9 +78,9 @@ python scripts/run_proxy_to_rgb.py \
 
 ## Release Plan
 
-- [x] Paper ([arXiv:2611.41729](https://arxiv.org/abs/2611.41729)) & [Project Page](https://chenhongjin811.github.io/NavCWM/)
-- [x] Target-Bench Rollouts, Proxies & Verification Scripts ([HF Dataset](https://huggingface.co/datasets/chenhongjin811/NavCWM))
-- [ ] Core Codebase (Code-Space Synthesis & Planning)
+- [x] Paper ([arXiv:2611.41729](https://arxiv.org/abs/2611.41729)), [Project Page](https://chenhongjin811.github.io/NavCWM/) & [HF Dataset](https://huggingface.co/datasets/chenhongjin811/NavCWM)
+- [x] Proxy-to-RGB Inference & Target-Bench Evaluation Code (`navcwm/`, `scripts/`)
+- [ ] 3D Scene-Code Synthesis & Path Planning Pipeline
 
 ---
 
