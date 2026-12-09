@@ -38,13 +38,6 @@ data/
 *.onnx
 *.parquet
 
-# Allow small synthetic toy demo assets under examples/toy_corridor/
-!examples/toy_corridor/evidence/*.json
-!examples/toy_corridor/evidence/*.txt
-!examples/toy_corridor/evidence/*.png
-!examples/toy_corridor/evidence/*.npz
-!examples/toy_corridor/scene.js
-
 # OS / Editors
 .DS_Store
 *.swp

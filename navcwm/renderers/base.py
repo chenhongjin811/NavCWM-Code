@@ -1,4 +1,4 @@
-"""Base VideoRenderer protocol & environment-aware prompt builder (fixes P0-5)."""
+"""Base VideoRenderer protocol & environment-aware prompt builder."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
-"""EdenLive (Apache-2.0 globally open default) video renderer adapter.
+"""EdenLive (Apache-2.0 globally open) subprocess video renderer adapter.
 
-Wraps the Wan2.2-Fun-5B-Control / EdenLive control-conditioned video pipeline
-at 832x480 @ 16 FPS (81 frames) with resident GPU execution and zero regional
-license restrictions.
+Invokes upstream ``VAST-AI-Research/EdenLive`` (Wan2.2-Fun-5B-Control,
+``examples/wan2.2_fun/predict_v2v_control.py``) via subprocess at 832x480 @ 16 FPS
+(81 frames) with zero regional license restrictions.
 """
 
 from __future__ import annotations
@@ -14,6 +14,11 @@ from pathlib import Path
 
 from navcwm.utils import chmod_tree_readable
 from .base import RenderCanvas, VideoRenderRequest, VideoRenderResult, build_environment_prompt
+
+
+def _opt_path(value: str | Path | None, env_var: str) -> Path | None:
+    raw = str(value).strip() if value is not None else os.environ.get(env_var, "").strip()
+    return Path(raw).expanduser() if raw else None
 
 
 class EdenLiveRenderer:
@@ -29,8 +34,8 @@ class EdenLiveRenderer:
         num_inference_steps: int = 30,
         guidance_scale: float = 5.0,
     ) -> None:
-        self.model_dir = Path(model_dir or os.environ.get("NAVCWM_EDENLIVE_MODEL_DIR", ""))
-        self.repo_dir = Path(repo_dir or os.environ.get("NAVCWM_EDENLIVE_REPO_DIR", ""))
+        self.model_dir = _opt_path(model_dir, "NAVCWM_EDENLIVE_MODEL_DIR")
+        self.repo_dir = _opt_path(repo_dir, "NAVCWM_EDENLIVE_REPO_DIR")
         self.python_bin = python_bin or os.environ.get("NAVCWM_EDENLIVE_PYTHON", "python3")
         self.num_inference_steps = int(num_inference_steps)
         self.guidance_scale = float(guidance_scale)
@@ -44,12 +49,17 @@ class EdenLiveRenderer:
 
     def build_command(self, req: VideoRenderRequest) -> list[str]:
         prompt = build_environment_prompt(req.environment, prompt_override=req.prompt_override)
-        script = self.repo_dir / "examples" / "wan2.2_fun" / "predict_v2v_control.py"
+        script = (
+            str(self.repo_dir / "examples" / "wan2.2_fun" / "predict_v2v_control.py")
+            if self.repo_dir
+            else "<set NAVCWM_EDENLIVE_REPO_DIR>/examples/wan2.2_fun/predict_v2v_control.py"
+        )
+        model_arg = str(self.model_dir) if self.model_dir else "<set NAVCWM_EDENLIVE_MODEL_DIR>"
         cmd = [
             self.python_bin,
-            str(script),
+            script,
             "--model_path",
-            str(self.model_dir),
+            model_arg,
             "--control_video",
             str(req.proxy_video),
             "--prompt",
@@ -75,7 +85,25 @@ class EdenLiveRenderer:
             cmd.extend(["--ref_image", str(req.first_frame_image)])
         return cmd
 
+    def _validate(self, req: VideoRenderRequest) -> None:
+        script = (
+            self.repo_dir / "examples" / "wan2.2_fun" / "predict_v2v_control.py"
+            if self.repo_dir is not None
+            else None
+        )
+        if script is None or not script.is_file():
+            raise FileNotFoundError(
+                "EdenLive repo not found. Clone VAST-AI-Research/EdenLive and set NAVCWM_EDENLIVE_REPO_DIR."
+            )
+        if self.model_dir is None or not self.model_dir.exists():
+            raise FileNotFoundError("EdenLive weights not found. Set NAVCWM_EDENLIVE_MODEL_DIR.")
+        if not req.proxy_video.is_file():
+            raise FileNotFoundError(f"Proxy video not found: {req.proxy_video}")
+        if req.first_frame_image is not None and not req.first_frame_image.is_file():
+            raise FileNotFoundError(f"Reference image not found: {req.first_frame_image}")
+
     def render(self, req: VideoRenderRequest) -> VideoRenderResult:
+        self._validate(req)
         t0 = time.monotonic()
         prompt = build_environment_prompt(req.environment, prompt_override=req.prompt_override)
         req.out_video.parent.mkdir(parents=True, exist_ok=True)

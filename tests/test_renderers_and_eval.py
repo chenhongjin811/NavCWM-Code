@@ -1,10 +1,16 @@
-"""Unit tests for NavCWM Proxy-to-RGB renderer adapters and Target-Bench metrics."""
+"""Unit tests for NavCWM Proxy-to-RGB adapters and Target-Bench evaluation bridge."""
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
-from navcwm.evaluation import aggregate_target_bench, format_markdown_table
+from navcwm.evaluation import (
+    aggregate_target_bench,
+    build_target_bench_eval_command,
+    format_markdown_table,
+    load_target_bench_csv,
+)
 from navcwm.renderers import VideoRenderRequest, get_renderer
 
 
@@ -31,16 +37,46 @@ def test_renderer_registry_and_command_builders(tmp_path: Path) -> None:
         assert isinstance(cmd, list) and len(cmd) >= 4
         assert any(str(out) in str(tok) for tok in cmd)
 
+    # Unset env vars must NOT degrade to Path(".") or bogus "--lora_path ."
+    import pytest
+    for name in ("minimax_h3", "solar_renderer", "edenlive"):
+        r_unset = get_renderer(name)
+        assert r_unset.model_dir is None
+        cmd = r_unset.build_command(req)
+        assert "--lora_path" not in cmd
+        with pytest.raises(FileNotFoundError):
+            r_unset.render(req)
 
-def test_aggregate_target_bench_and_markdown_table() -> None:
-    records = [
-        {"WO": 0.60, "ATE": 0.40, "RPE_trans": 0.10, "RPE_rot": 1.0},
-        {"WO": 0.40, "ATE": 0.60, "RPE_trans": 0.20, "RPE_rot": 2.0},
-    ]
+
+def test_target_bench_eval_command_matches_upstream(tmp_path: Path) -> None:
+    cmd = build_target_bench_eval_command(
+        target_bench_repo=tmp_path / "target-bench",
+        wm_videos_dir=tmp_path / "wm_videos",
+        segments_dir=tmp_path / "Benchmark",
+        out_dir=tmp_path / "eval_out",
+        checkpoint_path=tmp_path / "vggt_omega_1b_512.pt",
+        models=["run1"],
+    )
+    assert cmd[1].endswith("evaluation/evaluate.py")
+    assert "--backbone" in cmd and "vggt_omega" in cmd
+    assert "--gt_trajectory_scope" in cmd and "current_to_end" in cmd
+    assert "--models" in cmd and "run1" in cmd
+
+
+def test_aggregate_target_bench_csv_and_markdown_table(tmp_path: Path) -> None:
+    csv_path = tmp_path / "segment_model_results.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["segment", "model", "overall_score", "ade", "fde", "miss_rate", "se", "ac"])
+        w.writerow(["seg_1", "NavCWM_MiniMax-H3", "0.60", "0.40", "0.70", "0.0", "0.50", "1.0"])
+        w.writerow(["seg_2", "NavCWM_MiniMax-H3", "0.40", "0.60", "0.90", "20.0", "0.30", "0.8"])
+
+    records = load_target_bench_csv(csv_path)
     summary = aggregate_target_bench(records)
     assert summary["count"] == 2
-    assert abs(summary["metrics"]["WO"]["mean"] - 0.50) < 1e-6
-    assert abs(summary["metrics"]["ATE"]["mean"] - 0.50) < 1e-6
+    assert abs(summary["metrics"]["overall_score"]["mean"] - 0.50) < 1e-6
+    assert abs(summary["metrics"]["ade"]["mean"] - 0.50) < 1e-6
+    assert abs(summary["metrics"]["miss_rate"]["mean"] - 10.0) < 1e-6
 
     md = format_markdown_table({"NavCWM w/ MiniMax-H3": summary})
     assert "NavCWM w/ MiniMax-H3" in md

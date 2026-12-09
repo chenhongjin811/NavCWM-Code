@@ -23,6 +23,8 @@
 
 ## Quickstart
 
+See [docs/SETUP.md](docs/SETUP.md) for Target-Bench & renderer environment installation.
+
 ```bash
 pip install -e ".[dev]"
 pytest -q
@@ -35,6 +37,7 @@ bash scripts/verify_target_bench.sh \
   --target-bench-repo /path/to/target-bench \
   --segments-dir /path/to/target-bench/dataset/Benchmark \
   --checkpoint /path/to/vggt_omega_1b_512.pt \
+  --python /path/to/target-bench-eval/bin/python \
   --renderer minimax_h3   # or: edenlive | solar_renderer | all
 ```
 
@@ -43,6 +46,7 @@ bash scripts/verify_target_bench.sh \
 ```bash
 python scripts/run_proxy_to_rgb.py \
   --renderer minimax_h3 \
+  --model-root /path/to/MiniMax-H3-ref2va \
   --proxy-mp4 ./NavCWM_Proxies/<segment>.mp4 \
   --current-frame /path/to/Benchmark/<segment>/<segment>_current_frame.png \
   --caption-file /path/to/Benchmark/<segment>/<segment>_caption.txt \
@@ -83,6 +87,10 @@ python scripts/run_proxy_to_rgb.py \
 - [ ] 3D Scene-Code Synthesis & Path Planning Pipeline
 
 ---
+
+## Acknowledgements
+
+We thank the authors of [Target-Bench](https://github.com/TUM-AVS/target-bench), [CodeVideoModel](https://github.com/code-video-model/CodeVideoModel), [MiniMax-H3](https://github.com/MiniMaxAI/MiniMax-H3), [SolarRenderer](https://github.com/Enderfga/SolarRenderer), and [EdenLive](https://github.com/VAST-AI-Research/EdenLive) for releasing their benchmarks, codebases, and models.
 
 ## Citation & License
 

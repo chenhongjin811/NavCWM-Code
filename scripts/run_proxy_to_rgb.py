@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run NavCWM Proxy-to-RGB video inference on Target-Bench geometry proxies.
 
-Wraps frozen zero-shot video generators (MiniMax-H3, SolarRenderer, EdenLive)
-using the official Target-Bench caption and a fixed scene-preservation template.
+Unified CLI over ``navcwm.renderers`` (``minimax_h3`` via ``cvm.video.generate``,
+``solar_renderer``, and ``edenlive``). See ``docs/SETUP.md`` for setup details.
 """
 
 from __future__ import annotations
@@ -26,35 +26,57 @@ DEFAULT_STYLE_TEMPLATE = (
 
 
 def format_target_bench_prompt(caption: str) -> str:
+    """Combine the official Target-Bench caption with the fixed rendering template."""
+
     clean = " ".join(caption.strip().split())
-    return DEFAULT_STYLE_TEMPLATE.format(caption=clean)
+    style = DEFAULT_STYLE_TEMPLATE.format(caption=clean)
+    return f"{clean}\n\n{style}"
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Run NavCWM Proxy-to-RGB inference via MiniMax-H3, SolarRenderer, or EdenLive."
+        description="Run NavCWM Proxy-to-RGB inference via MiniMax-H3 (cvm.video), SolarRenderer, or EdenLive."
     )
     p.add_argument("--renderer", choices=("minimax_h3", "solar_renderer", "edenlive"), default="minimax_h3")
     p.add_argument("--proxy-mp4", type=Path, required=True, help="Untextured 3D geometry proxy MP4")
     p.add_argument("--current-frame", type=Path, required=True, help="Target-Bench <segment>_current_frame.png")
     p.add_argument("--caption-file", type=Path, required=True, help="Target-Bench <segment>_caption.txt")
     p.add_argument("--output-mp4", type=Path, required=True, help="Output photorealistic rollout MP4")
-    p.add_argument("--seed", type=int, default=42, help="Random seed (paper uses 42; 3-seed uses 42/123/456)")
-    p.add_argument("--keep-steps", type=int, default=5, help="History/proxy conditioning steps K (default: 5)")
-    p.add_argument("--steps", type=int, default=20, help="Diffusion denoising steps (default: 20)")
-    p.add_argument("--device", default="cuda:0", help="Generation CUDA device")
-    p.add_argument("--dry-run", action="store_true", help="Print the resolved prompt and command without executing")
+    p.add_argument(
+        "--model-root",
+        type=Path,
+        default=None,
+        help="Model weights dir (defaults to NAVCWM_MINIMAX_H3_MODEL_DIR / NAVCWM_*_MODEL_DIR)",
+    )
+    p.add_argument("--seed", type=int, default=42, help="Random seed (Table I: 42; 3-seed: 42, 123, 456)")
+    p.add_argument("--keep-steps", type=int, default=5, help="Proxy/history conditioning steps K (default: 5)")
+    p.add_argument("--text-device", default="cuda:0", help="CUDA device for MiniMax-H3 text encoder (default: cuda:0)")
+    p.add_argument(
+        "--generation-device",
+        default="cuda:1",
+        help="CUDA device for MiniMax-H3 diffusion model / single-GPU device for other renderers",
+    )
+    p.add_argument("--dry-run", action="store_true", help="Print resolved prompt and backend command without executing")
     return p
 
 
 def main() -> None:
     args = build_parser().parse_args()
+    if not args.caption_file.is_file():
+        raise FileNotFoundError(f"Caption file not found: {args.caption_file}")
+
     caption = args.caption_file.read_text(encoding="utf-8").strip()
     prompt = format_target_bench_prompt(caption)
 
-    renderer = get_renderer(args.renderer)
-    renderer.load(device=args.device)
+    kwargs: dict[str, object] = {}
+    if args.model_root is not None:
+        kwargs["model_dir"] = args.model_root
+    if args.renderer == "minimax_h3":
+        kwargs["text_device"] = args.text_device
+        kwargs["k_history_frames"] = args.keep_steps
 
+    renderer = get_renderer(args.renderer, **kwargs)
+    renderer.load(device=args.generation_device)
     req = VideoRenderRequest(
         scene_id=args.proxy_mp4.stem,
         proxy_video=args.proxy_mp4,
@@ -63,12 +85,10 @@ def main() -> None:
         k_history_frames=args.keep_steps,
         prompt_override=prompt,
         seed=args.seed,
-        extra={"steps": args.steps},
     )
 
     if args.dry_run:
-        cmd = renderer.build_command(req)
-        print(json.dumps({"renderer": args.renderer, "prompt": prompt, "command": cmd}, indent=2))
+        print(json.dumps({"renderer": args.renderer, "prompt": prompt, "command": renderer.build_command(req)}, indent=2))
         return
 
     res = renderer.render(req)

@@ -7,18 +7,18 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-SCAN_DIRS = ("navcwm", "scripts", "tests")
+SCAN_DIRS = ("navcwm", "scripts", "docs", "tests")
 SCAN_FILES = ("README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "pyproject.toml")
 
 SKIP_DIR_NAMES = {"__pycache__", ".pytest_cache", "runs", "demo_run", "out", "vendor", "assets"}
+SKIP_FILE_NAMES = {"test_hygiene.py"}
 TEXT_SUFFIXES = {
     ".py", ".js", ".mjs", ".css", ".html", ".json", ".yaml", ".yml",
     ".md", ".sh", ".toml", ".csv", ".txt", "",
 }
 
 FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("internal dataset mount", re.compile(r"/home/dataset-")),
-    ("hardcoded user home path", re.compile(r"/home/[a-zA-Z0-9._-]+/")),
+    ("hardcoded Unix home path", re.compile(r"/(?:home|Users)/[a-zA-Z0-9._-]+/")),
     ("hardcoded hf-mirror", re.compile(r"hf-mirror\.com")),
     ("hardcoded OpenAI/Google key", re.compile(r"\b(?:sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})\b")),
     ("hardcoded GitHub/HF token", re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,})\b")),
@@ -36,7 +36,7 @@ def _iter_tracked_files() -> list[Path]:
         if not root.is_dir():
             continue
         for p in root.rglob("*"):
-            if not p.is_file():
+            if not p.is_file() or p.name in SKIP_FILE_NAMES:
                 continue
             if any(part in SKIP_DIR_NAMES for part in p.parts):
                 continue

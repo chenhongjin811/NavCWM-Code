@@ -82,6 +82,10 @@ mkdir -p "$HF_DIR" "$WM_DIR" "$EVAL_OUT"
 
 # 1. Download SHA256SUMS.txt + requested rollout archives from Hugging Face
 if [[ "$SKIP_DOWNLOAD" -eq 0 ]]; then
+  if ! "$PYTHON_BIN" -c "import huggingface_hub" >/dev/null 2>&1; then
+    echo "Error: huggingface_hub is not installed in ${PYTHON_BIN}. Run: ${PYTHON_BIN} -m pip install huggingface_hub" >&2
+    exit 1
+  fi
   echo "=== [1/4] Downloading artifacts from Hugging Face (${HF_REPO}) ==="
   "$PYTHON_BIN" - "$HF_REPO" "$HF_DIR" "${TARS[@]}" <<'PY'
 import sys
@@ -123,7 +127,7 @@ run_eval() {
     --output_dir "$out_sub" \
     --gt_trajectory_scope current_to_end \
     --no_plots \
-    "${CKPT_ARGS[@]}"
+    ${CKPT_ARGS[@]+"${CKPT_ARGS[@]}"}
 }
 
 for rel in "${TARS[@]}"; do
@@ -155,7 +159,10 @@ def load_summary(subdir: Path):
     if not csvs:
         return None
     with open(csvs[-1]) as f:
-        r = list(csv.DictReader(f))[0]
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return None
+    r = rows[0]
     return {
         "n": int(r["num_valid"]),
         "wo": float(r["overall_score_mean"]),
