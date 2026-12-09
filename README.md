@@ -17,7 +17,7 @@
   <img src="assets/fig1_teaser.png" alt="NavCWM Overview" width="100%">
 </p>
 
-**NavCWM** decouples programmatic 3D scene modeling and semantic path planning from visual rendering via executable **Three.js** scene code. From partial egocentric observations, an agent harness synthesizes and verifies code with separate visual and collision layers before deterministic planning. The same verified program drives frozen zero-shot video generators (`MiniMax-H3`, `SolarRenderer`, `EdenLive`) via untextured 3D proxies, or serves as an executable 3DGS spatial memory for real-world goal navigation.
+**NavCWM** decouples programmatic 3D scene modeling and semantic path planning from visual rendering via executable **Three.js** scene code. The same verified program drives frozen zero-shot video generators (`MiniMax-H3`, `SolarRenderer`, `EdenLive`) via untextured 3D proxies, or serves as an executable 3DGS spatial memory for real-world goal navigation.
 
 ---
 
@@ -28,9 +28,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-### 1. Verify Official Target-Bench Metrics (1 Command)
-
-Downloads the 3-seed & cross-renderer rollouts from [huggingface.co/datasets/chenhongjin811/NavCWM](https://huggingface.co/datasets/chenhongjin811/NavCWM), checks SHA-256 hashes, and evaluates verbatim with unmodified upstream [TUM-AVS/target-bench](https://github.com/TUM-AVS/target-bench) (`VGGT-Omega-1B-512`, `current_to_end`):
+**1. Verify Target-Bench results** (downloads rollouts from [HF](https://huggingface.co/datasets/chenhongjin811/NavCWM), checks SHA-256, runs upstream [TUM-AVS/target-bench](https://github.com/TUM-AVS/target-bench)):
 
 ```bash
 bash scripts/verify_target_bench.sh \
@@ -40,9 +38,7 @@ bash scripts/verify_target_bench.sh \
   --renderer minimax_h3   # or: edenlive | solar_renderer | all
 ```
 
-### 2. Proxy-to-RGB Video Inference
-
-Download `target_bench/proxies/proxies_125.tar` from the [HF Dataset](https://huggingface.co/datasets/chenhongjin811/NavCWM) and run any frozen renderer adapter (`minimax_h3`, `solar_renderer`, `edenlive`; wraps upstream renderer repos/weights via `NAVCWM_*` env vars, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):
+**2. Proxy-to-RGB inference** (using `target_bench/proxies/proxies_125.tar` from [HF](https://huggingface.co/datasets/chenhongjin811/NavCWM); wraps upstream renderer weights via `NAVCWM_*` env vars):
 
 ```bash
 python scripts/run_proxy_to_rgb.py \
@@ -52,8 +48,6 @@ python scripts/run_proxy_to_rgb.py \
   --caption-file /path/to/Benchmark/<segment>/<segment>_caption.txt \
   --output-mp4 ./out/<segment>.mp4 --seed 42 --keep-steps 5
 ```
-
-*(Add `--dry-run` to preview the resolved prompt and command without GPU execution.)*
 
 ---
 
@@ -67,11 +61,11 @@ python scripts/run_proxy_to_rgb.py \
 | Wan2.2-Flash<sup>†</sup> | ✓ | 0.385 | 0.718 | 1.297 | 22.3 | 0.309 | 0.767 |
 | MiniMax-H3 (Base, No Proxy) | ✓ | 0.277 | 0.959 | 1.650 | 35.2 | 0.204 | 0.576 |
 | **NavCWM w/ MiniMax-H3 (`seed=42`)** | ✓ | **0.503** | 0.530 | 0.820 | **11.3** | **0.430** | **0.903** |
-| **NavCWM w/ MiniMax-H3 (3-Seed Mean ± Std)** | ✓ | **0.5008 ± 0.0029** | 0.5303 ± 0.0016 | 0.8321 ± 0.0115 | 11.35 ± 0.34 | 0.4267 ± 0.0040 | 0.9023 ± 0.0007 |
+| **NavCWM w/ MiniMax-H3 (3-Seed)** | ✓ | **0.5008 ± 0.0029** | 0.5303 ± 0.0016 | 0.8321 ± 0.0115 | 11.35 ± 0.34 | 0.4267 ± 0.0040 | 0.9023 ± 0.0007 |
 | **NavCWM w/ SolarRenderer (`seed=42`)** | ✓ | 0.496 | **0.503** | 0.848 | **11.3** | 0.424 | 0.851 |
 | **NavCWM w/ EdenLive (`seed=42`)** | ✓ | 0.494 | 0.559 | **0.818** | 12.2 | 0.424 | 0.849 |
 
-*<sup>†</sup>Reported in Target-Bench. NavCWM uses the causal first-to-current prefix (*I*<sub>1:t</sub>; no future frames, GT trajectories, or GT scale) with frozen video generators. 3-seed verification spans `seeds 42 / 123 / 456` (`ddof=1`).*
+*<sup>†</sup>Reported in Target-Bench. NavCWM uses the causal first-to-current prefix (*I*<sub>1:t</sub>; no future frames, GT trajectories, or GT scale) with frozen renderers. 3-seed spans `seeds 42 / 123 / 456` (`ddof=1`).*
 
 ### 3DGS-to-Code Spatial Memory (*n* = 100 queries/scene)
 
@@ -82,12 +76,11 @@ python scripts/run_proxy_to_rgb.py \
 
 ---
 
-## Release Status
+## Release Plan
 
-- [x] Paper ([arXiv:2611.41729](https://arxiv.org/abs/2611.41729)) & Interactive Demos ([Project Page](https://chenhongjin811.github.io/NavCWM/))
-- [x] Official Target-Bench Rollouts (3-seed + cross-renderer) & 125 Proxies ([HF Dataset](https://huggingface.co/datasets/chenhongjin811/NavCWM))
-- [x] Upstream Target-Bench Verification Script & Proxy-to-RGB Adapters (`scripts/`, `navcwm/`)
-- [ ] Core Code-Space Synthesis Harness, A* Planner & 3DGS VLN Benchmark *(upon acceptance)*
+- [x] Paper ([arXiv:2611.41729](https://arxiv.org/abs/2611.41729)) & [Project Page](https://chenhongjin811.github.io/NavCWM/)
+- [x] Target-Bench Rollouts, Proxies & Verification Scripts ([HF Dataset](https://huggingface.co/datasets/chenhongjin811/NavCWM))
+- [ ] Core Codebase (Code-Space Synthesis, Planning & 3DGS VLN)
 
 ---
 
