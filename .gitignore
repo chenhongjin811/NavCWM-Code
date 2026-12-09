@@ -1,32 +1,52 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments & secrets
 .venv/
 venv/
-.pytest_cache/
+.env
+.env.*
+*secret*
+*api_key*
 
-# Node / Three.js
-node_modules/
-dist/
-
-# Data, models & outputs
-data/
-datasets/
-checkpoints/
-ckpts/
-weights/
+# Runtime outputs, weights, and benchmark data (never commit!)
+runs/
 outputs/
-logs/
-wandb/
+weights/
+checkpoints/
+data/
+.cache/
 *.mp4
-*.pth
-*.pt
-*.ckpt
+*.mkv
+*.avi
+*.ply
+*.npz
 *.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.parquet
 
-# OS & Editors
+# Allow small synthetic toy demo assets under examples/toy_corridor/
+!examples/toy_corridor/evidence/*.json
+!examples/toy_corridor/evidence/*.txt
+!examples/toy_corridor/evidence/*.png
+!examples/toy_corridor/evidence/*.npz
+!examples/toy_corridor/scene.js
+
+# OS / Editors
 .DS_Store
-.vscode/
-.idea/
 *.swp
+.idea/
+.vscode/
