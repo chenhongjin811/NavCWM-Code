@@ -28,7 +28,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-**1. Verify Target-Bench results** (downloads rollouts from [HF](https://huggingface.co/datasets/chenhongjin811/NavCWM), checks SHA-256, runs upstream [TUM-AVS/target-bench](https://github.com/TUM-AVS/target-bench)):
+**1. Verify Target-Bench results** (downloads rollouts from [HF](https://huggingface.co/datasets/chenhongjin811/NavCWM) and runs upstream [TUM-AVS/target-bench](https://github.com/TUM-AVS/target-bench)):
 
 ```bash
 bash scripts/verify_target_bench.sh \
