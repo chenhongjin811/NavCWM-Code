@@ -15,7 +15,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from navcwm.utils import chmod_tree_readable
+from navcwm.utils import chmod_tree_readable, opt_path
 from .base import RenderCanvas, VideoRenderRequest, VideoRenderResult, build_environment_prompt
 
 _CVM_RUNNER_SNIPPET = (
@@ -27,11 +27,6 @@ _CVM_RUNNER_SNIPPET = (
     "seed=int(cfg['seed']), keep_steps=int(cfg['keep_steps']), "
     "text_device=cfg['text_device'], generation_device=cfg['generation_device'])"
 )
-
-
-def _opt_path(value: str | Path | None, env_var: str) -> Path | None:
-    raw = str(value).strip() if value is not None else os.environ.get(env_var, "").strip()
-    return Path(raw).expanduser() if raw else None
 
 
 class MiniMaxH3Renderer:
@@ -47,8 +42,8 @@ class MiniMaxH3Renderer:
         k_history_frames: int = 5,
         text_device: str = "cuda:0",
     ) -> None:
-        self.model_dir = _opt_path(model_dir, "NAVCWM_MINIMAX_H3_MODEL_DIR")
-        self.repo_dir = _opt_path(repo_dir, "NAVCWM_MINIMAX_H3_REPO_DIR")
+        self.model_dir = opt_path(model_dir, "NAVCWM_MINIMAX_H3_MODEL_DIR")
+        self.repo_dir = opt_path(repo_dir, "NAVCWM_MINIMAX_H3_REPO_DIR")
         self.python_bin = python_bin or os.environ.get("NAVCWM_MINIMAX_H3_PYTHON", "python3")
         self.k_history_frames = int(k_history_frames)
         self.text_device = text_device

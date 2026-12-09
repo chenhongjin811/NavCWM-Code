@@ -53,8 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--text-device", default="cuda:0", help="CUDA device for MiniMax-H3 text encoder (default: cuda:0)")
     p.add_argument(
         "--generation-device",
-        default="cuda:1",
-        help="CUDA device for MiniMax-H3 diffusion model / single-GPU device for other renderers",
+        default=None,
+        help="Generation CUDA device (defaults to cuda:1 for minimax_h3, cuda:0 for single-GPU renderers)",
     )
     p.add_argument("--dry-run", action="store_true", help="Print resolved prompt and backend command without executing")
     return p
@@ -75,8 +75,9 @@ def main() -> None:
         kwargs["text_device"] = args.text_device
         kwargs["k_history_frames"] = args.keep_steps
 
+    gen_device = args.generation_device or ("cuda:1" if args.renderer == "minimax_h3" else "cuda:0")
     renderer = get_renderer(args.renderer, **kwargs)
-    renderer.load(device=args.generation_device)
+    renderer.load(device=gen_device)
     req = VideoRenderRequest(
         scene_id=args.proxy_mp4.stem,
         proxy_video=args.proxy_mp4,

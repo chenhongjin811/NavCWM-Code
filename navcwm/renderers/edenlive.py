@@ -12,13 +12,8 @@ import subprocess
 import time
 from pathlib import Path
 
-from navcwm.utils import chmod_tree_readable
+from navcwm.utils import chmod_tree_readable, opt_path
 from .base import RenderCanvas, VideoRenderRequest, VideoRenderResult, build_environment_prompt
-
-
-def _opt_path(value: str | Path | None, env_var: str) -> Path | None:
-    raw = str(value).strip() if value is not None else os.environ.get(env_var, "").strip()
-    return Path(raw).expanduser() if raw else None
 
 
 class EdenLiveRenderer:
@@ -34,8 +29,8 @@ class EdenLiveRenderer:
         num_inference_steps: int = 30,
         guidance_scale: float = 5.0,
     ) -> None:
-        self.model_dir = _opt_path(model_dir, "NAVCWM_EDENLIVE_MODEL_DIR")
-        self.repo_dir = _opt_path(repo_dir, "NAVCWM_EDENLIVE_REPO_DIR")
+        self.model_dir = opt_path(model_dir, "NAVCWM_EDENLIVE_MODEL_DIR")
+        self.repo_dir = opt_path(repo_dir, "NAVCWM_EDENLIVE_REPO_DIR")
         self.python_bin = python_bin or os.environ.get("NAVCWM_EDENLIVE_PYTHON", "python3")
         self.num_inference_steps = int(num_inference_steps)
         self.guidance_scale = float(guidance_scale)

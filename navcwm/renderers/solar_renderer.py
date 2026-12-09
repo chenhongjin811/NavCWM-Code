@@ -14,13 +14,8 @@ import subprocess
 import time
 from pathlib import Path
 
-from navcwm.utils import chmod_tree_readable
+from navcwm.utils import chmod_tree_readable, opt_path
 from .base import RenderCanvas, VideoRenderRequest, VideoRenderResult, build_environment_prompt
-
-
-def _opt_path(value: str | Path | None, env_var: str) -> Path | None:
-    raw = str(value).strip() if value is not None else os.environ.get(env_var, "").strip()
-    return Path(raw).expanduser() if raw else None
 
 
 class SolarRenderer:
@@ -36,9 +31,9 @@ class SolarRenderer:
         python_bin: str | None = None,
         attention_backend: str = "auto",  # "auto" | "sdpa" | "flash"
     ) -> None:
-        self.model_dir = _opt_path(model_dir, "NAVCWM_SOLAR_MODEL_DIR")
-        self.lora_path = _opt_path(lora_path, "NAVCWM_SOLAR_LORA_PATH")
-        self.repo_dir = _opt_path(repo_dir, "NAVCWM_SOLAR_REPO_DIR")
+        self.model_dir = opt_path(model_dir, "NAVCWM_SOLAR_MODEL_DIR")
+        self.lora_path = opt_path(lora_path, "NAVCWM_SOLAR_LORA_PATH")
+        self.repo_dir = opt_path(repo_dir, "NAVCWM_SOLAR_REPO_DIR")
         self.python_bin = python_bin or os.environ.get("NAVCWM_SOLAR_PYTHON", "python3")
         self.attention_backend = attention_backend
         self._device = "cuda:0"
